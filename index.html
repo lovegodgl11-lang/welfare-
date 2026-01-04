@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>Welfare society ERP </title><meta name="title" content="Welfare society ERP "><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="./style.css"><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Welfare ERP Pro | Society &amp; Inventory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #020617; color: #f8fafc; overflow-x: hidden; }
+        .glass { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .emerald-btn { background: linear-gradient(135deg, #10b981 0%, #064e3b 100%); transition: all 0.2s; box-shadow: 0 4px 20px -5px rgba(16, 185, 129, 0.4); }
+        .emerald-btn:active { transform: scale(0.96); }
+        .input-dark { background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; color: white; padding: 0.75rem; transition: all 0.2s; }
+        .input-dark:focus { border-color: #10b981; outline: none; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2); }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        @keyframes slideUp { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .animate-up { animation: slideUp 0.3s ease-out forwards; }
+        
+        table { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
+        th { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: #94a3b8; padding: 1rem; font-weight: 800; text-align: left; }
+        tr.row-glass { background: rgba(30, 41, 59, 0.3); transition: all 0.2s; }
+        tr.row-glass:hover { background: rgba(30, 41, 59, 0.5); }
+        td { padding: 1rem; font-size: 0.875rem; }
+        tr.row-glass td:first-child { border-top-left-radius: 1rem; border-bottom-left-radius: 1rem; }
+        tr.row-glass td:last-child { border-top-right-radius: 1rem; border-bottom-right-radius: 1rem; }
+        
+        .badge { padding: 2px 8px; border-radius: 9999px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; }
+        .badge-emerald { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+        .badge-amber { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+
+        .dash-card { cursor: pointer; transition: transform 0.2s, background 0.2s, border-color 0.2s; border: 1px solid transparent; }
+        .dash-card:hover { transform: translateY(-4px); background: rgba(30, 41, 59, 0.6); border-color: rgba(255, 255, 255, 0.1); }
+        .dash-card:active { transform: translateY(0); }
+
+        .notification-dot { position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; background: #f43f5e; border-radius: 50%; border: 2px solid #020617; }
+        @keyframes pulse { 0% { opacity: 0.4; } 50% { opacity: 1; } 100% { opacity: 0.4; } }
+        .syncing { animation: pulse 1s infinite; }
+    </style>
+
+
+
+    <!-- Sidebar -->
+    <aside class="hidden lg:flex fixed inset-y-0 left-0 w-64 bg-slate-950 border-r border-white/5 flex-col p-8 z-50">
+        <div class="mb-10 flex items-center gap-3">
+            <div class="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center font-black text-white text-xl shadow-lg shadow-emerald-600/20">W</div>
+            <h1 class="text-xl font-extrabold tracking-tighter">SOCIETY ERP</h1>
+        </div>
+        <nav class="space-y-1">
+            <button onclick="switchTab('dashboard')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-sm font-bold opacity-60" id="nav-dashboard">Dashboard</button>
+            <button onclick="switchTab('members')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-sm font-bold opacity-60" id="nav-members">Members &amp; List</button>
+            <button onclick="switchTab('finance')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-sm font-bold opacity-60" id="nav-finance">Finance Ledger</button>
+            <button onclick="switchTab('bartan')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-sm font-bold opacity-60" id="nav-bartan">Bartan Stock</button>
+            <button onclick="switchTab('issuance')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-sm font-bold opacity-60" id="nav-issuance">Issuance Log</button>
+        </nav>
+        <div class="mt-auto pt-8 border-t border-white/5 space-y-3">
+            <div id="syncStatus" class="flex items-center gap-2 px-4 text-[10px] font-bold text-slate-500">
+                <div class="w-1.5 h-1.5 rounded-full bg-emerald-500"></div>
+                Cloud Ready
+            </div>
+            <button onclick="syncCloud()" class="w-full py-4 glass rounded-2xl text-[10px] font-black uppercase tracking-widest hover:border-emerald-500/50 transition-all flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                Sync to Cloud
+            </button>
+        </div>
+    </aside>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-slate-950/80 backdrop-blur-xl border-b border-white/5 p-4 lg:px-12 flex items-center justify-between">
+        <div class="flex-grow max-w-xl relative">
+            <input type="text" id="globalSearch" oninput="applyFilters()" placeholder="Search anything..." class="w-full pl-11 pr-4 py-2.5 input-dark text-sm border-none">
+            <svg class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-width="2.5"></path></svg>
+        </div>
+        
+        <div class="ml-4 flex items-center gap-4">
+            <div class="text-right hidden sm:block">
+                <p id="topBalance" class="text-sm font-black text-emerald-500">₹ 0</p>
+                <p class="text-[8px] text-slate-500 font-bold uppercase tracking-widest">Total Fund</p>
+            </div>
+            
+            <button onclick="syncCloud()" id="headerSyncBtn" class="p-2.5 rounded-xl bg-slate-900 border border-white/5 text-slate-400 hover:text-emerald-500 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </button>
+
+            <button onclick="showNotifications()" class="relative p-2.5 rounded-xl bg-slate-900 border border-white/5 text-slate-400 hover:text-amber-500 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                <div id="bellDot" class="notification-dot hidden"></div>
+            </button>
+
+            <div class="w-10 h-10 rounded-xl bg-slate-800 border border-white/10 flex items-center justify-center font-black text-xs">S</div>
+        </div>
+    </header>
+
+    <main class="p-4 lg:p-12 max-w-7xl mx-auto space-y-10">
+        
+        <!-- DASHBOARD -->
+        <div id="tab-dashboard" class="tab-content animate-up space-y-8">
+            <div class="flex flex-wrap gap-3">
+                <button onclick="openModal('collectionModal')" class="emerald-btn px-6 py-3 rounded-xl text-xs font-black uppercase tracking-widest transition-all">Receive Payment</button>
+                <button onclick="openModal('memberModal')" class="bg-white/5 border border-white/10 px-4 py-3 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-white/10 transition-all">Add Member</button>
+                <button onclick="openModal('bartanModal')" class="bg-amber-500/10 border border-amber-500/20 text-amber-500 px-4 py-3 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-amber-500/20 transition-all">Add Stock</button>
+                <button onclick="openModal('expenseModal')" class="bg-rose-500/10 border border-rose-500/20 text-rose-500 px-4 py-3 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-rose-500/20 transition-all">New Expense</button>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div onclick="switchTab('finance')" class="glass p-6 rounded-3xl border-l-4 border-emerald-500 dash-card">
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Total Balance</p>
+                    <h4 id="dashBalance" class="text-2xl font-black text-white">₹ 0</h4>
+                    <p class="text-[9px] text-emerald-500/60 font-bold mt-2">View Cash Book →</p>
+                </div>
+                <div onclick="switchTab('finance')" class="glass p-6 rounded-3xl border-l-4 border-blue-500 dash-card">
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Month Income</p>
+                    <h4 id="dashMonthCollections" class="text-2xl font-black text-blue-500">₹ 0</h4>
+                    <p class="text-[9px] text-blue-500/60 font-bold mt-2">Check Details →</p>
+                </div>
+                <div onclick="switchTab('members')" class="glass p-6 rounded-3xl border-l-4 border-purple-500 dash-card">
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Total Members</p>
+                    <h4 id="dashMemberCount" class="text-2xl font-black text-white">0</h4>
+                    <p class="text-[9px] text-purple-500/60 font-bold mt-2">Open Registry →</p>
+                </div>
+                <div onclick="switchTab('issuance')" class="glass p-6 rounded-3xl border-l-4 border-amber-500 dash-card">
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Active Items Out</p>
+                    <h4 id="dashItemsOut" class="text-2xl font-black text-amber-500">0</h4>
+                    <p class="text-[9px] text-amber-500/60 font-bold mt-2">Check Handover →</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="glass p-8 rounded-[2rem] space-y-6">
+                    <h5 class="text-sm font-black uppercase tracking-widest flex justify-between items-center">
+                        Recent Collections
+                        <button onclick="switchTab('members')" class="text-emerald-500 text-[10px] font-bold">Manage All</button>
+                    </h5>
+                    <div id="dashPaymentList" class="space-y-3"></div>
+                </div>
+                <div class="glass p-8 rounded-[2rem] space-y-6">
+                    <h5 class="text-sm font-black uppercase tracking-widest flex justify-between items-center">
+                        Active Handover
+                        <button onclick="switchTab('issuance')" class="text-amber-500 text-[10px] font-bold">Track Log</button>
+                    </h5>
+                    <div id="dashInventoryList" class="space-y-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MEMBERS tab -->
+        <div id="tab-members" class="tab-content hidden animate-up space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <h2 class="text-3xl font-black">Members &amp; Registry</h2>
+                <div class="flex gap-2">
+                    <select id="memberStatusFilter" onchange="applyFilters()" class="input-dark py-2 text-xs">
+                        <option value="all">All Members</option>
+                        <option value="unpaid">Unpaid This Month</option>
+                        <option value="paid">Paid This Month</option>
+                    </select>
+                    <button onclick="openModal('memberModal')" class="emerald-btn px-6 py-3 rounded-2xl text-xs font-black uppercase">Add New Member</button>
+                </div>
+            </div>
+            <div id="memberGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+
+        <!-- FINANCE tab -->
+        <div id="tab-finance" class="tab-content hidden animate-up space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <h2 class="text-3xl font-black">Finance Ledger</h2>
+                <div class="flex gap-2">
+                    <button onclick="openModal('expenseModal')" class="bg-rose-500/10 border border-rose-500/20 text-rose-500 px-6 py-3 rounded-2xl text-xs font-black uppercase">Add Expense</button>
+                </div>
+            </div>
+            <div class="glass rounded-[2rem] overflow-hidden">
+                <div class="overflow-x-auto no-scrollbar">
+                    <table class="min-w-full">
+                        <thead>
+                            <tr class="bg-slate-900/50">
+                                <th class="p-4">Date</th>
+                                <th class="p-4">Detail</th>
+                                <th class="p-4 text-right">Income (Cr)</th>
+                                <th class="p-4 text-right">Expense (Dr)</th>
+                                <th class="p-4 text-right">Balance</th>
+                                <th class="p-4 text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="financeTableBody"></tbody>
+                    </table>
+                </div>
+                <div class="bg-slate-900 p-6 flex justify-between items-center border-t border-white/5">
+                    <span class="text-xs font-black uppercase tracking-widest text-slate-500">Available Funds</span>
+                    <span id="grandFinanceTotal" class="text-2xl font-black text-emerald-500">₹ 0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- BARTAN tab -->
+        <div id="tab-bartan" class="tab-content hidden animate-up space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <h2 class="text-3xl font-black">Bartan Inventory</h2>
+                <button onclick="openModal('bartanModal')" class="emerald-btn px-6 py-3 rounded-2xl text-xs font-black uppercase tracking-widest">Add New Utensil</button>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6" id="bartanGrid"></div>
+            <div class="glass rounded-[2rem] overflow-hidden">
+                <div class="p-6 bg-slate-900/50 flex justify-between">
+                    <h3 class="text-xs font-black uppercase tracking-widest">Stock Summary</h3>
+                </div>
+                <div class="overflow-x-auto no-scrollbar">
+                    <table class="min-w-full">
+                        <thead>
+                            <tr>
+                                <th class="p-4">Item Name</th>
+                                <th class="p-4 text-center">Total</th>
+                                <th class="p-4 text-center">In Use</th>
+                                <th class="p-4 text-center">Free</th>
+                                <th class="p-4 text-right">Edit</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bartanTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ISSUANCE tab -->
+        <div id="tab-issuance" class="tab-content hidden animate-up space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <h2 class="text-3xl font-black">Issuance History</h2>
+                <button onclick="openModal('handoverModal')" class="bg-amber-500 text-slate-950 px-6 py-3 rounded-2xl text-xs font-black uppercase tracking-widest">Issue Batch</button>
+            </div>
+            <div class="glass rounded-[2rem] overflow-hidden">
+                <div class="overflow-x-auto no-scrollbar">
+                    <table class="min-w-full">
+                        <thead>
+                            <tr class="bg-slate-900/50">
+                                <th class="p-4">Date</th>
+                                <th class="p-4">Person</th>
+                                <th class="p-4">Items</th>
+                                <th class="p-4 text-center">Status</th>
+                                <th class="p-4 text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="issuanceTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Mobile Tab Bar -->
+    <nav class="lg:hidden fixed bottom-0 left-0 right-0 bg-slate-950/95 backdrop-blur-2xl border-t border-white/5 flex items-center justify-around p-4 z-40">
+        <button onclick="switchTab('dashboard')" class="mob-btn flex flex-col items-center gap-1 opacity-40" id="mob-dashboard">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-width="2.5"></path></svg>
+            <span class="text-[8px] font-black uppercase">Dash</span>
+        </button>
+        <button onclick="switchTab('members')" class="mob-btn flex flex-col items-center gap-1 opacity-40" id="mob-members">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" stroke-width="2.5"></path></svg>
+            <span class="text-[8px] font-black uppercase">Users</span>
+        </button>
+        <button onclick="switchTab('finance')" class="mob-btn flex flex-col items-center gap-1 opacity-40" id="mob-finance">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" stroke-width="2.5"></path></svg>
+            <span class="text-[8px] font-black uppercase">Cash</span>
+        </button>
+        <button onclick="switchTab('bartan')" class="mob-btn flex flex-col items-center gap-1 opacity-40" id="mob-bartan">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" stroke-width="2.5"></path></svg>
+            <span class="text-[8px] font-black uppercase">Stock</span>
+        </button>
+    </nav>
+
+    <!-- Modal System -->
+    <div id="modalOverlay" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md hidden z-[100] items-center justify-center p-4">
+        
+        <!-- Alerts Modal (Bell) -->
+        <div id="alertsModal" class="glass w-full max-w-md p-8 rounded-[2.5rem] hidden">
+            <h3 class="text-xl font-black mb-6 flex items-center gap-3">
+                <svg class="w-6 h-6 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                Notifications
+            </h3>
+            <div id="alertsList" class="space-y-4 max-h-96 overflow-y-auto no-scrollbar">
+                <!-- JS populated -->
+            </div>
+            <button onclick="closeModal()" class="w-full py-4 text-slate-500 text-[10px] font-black uppercase mt-6">Close</button>
+        </div>
+
+        <!-- Member -->
+        <div id="memberModal" class="glass w-full max-w-md p-8 rounded-[2.5rem] hidden">
+            <h3 id="mTitle" class="text-xl font-black mb-6">Member Setup</h3>
+            <input type="hidden" id="editMemberId">
+            <div class="space-y-4">
+                <input id="mName" type="text" placeholder="Full Name" class="w-full input-dark">
+                <input id="mMobile" type="tel" placeholder="Mobile Number" class="w-full input-dark">
+                <button onclick="saveMember()" class="w-full emerald-btn py-4 rounded-2xl font-black uppercase text-xs">Save Member</button>
+                <button onclick="closeModal()" class="w-full py-2 text-slate-500 text-[10px] font-black uppercase mt-2">Close</button>
+            </div>
+        </div>
+
+        <!-- Collection -->
+        <div id="collectionModal" class="glass w-full max-w-md p-8 rounded-[2.5rem] hidden">
+            <h3 class="text-xl font-black mb-1">Receive Contribution</h3>
+            <p id="collMemberLabel" class="text-[10px] text-emerald-500 font-black mb-6 uppercase tracking-widest">Payment Entry</p>
+            <div class="space-y-4">
+                <div id="memberSelectContainer">
+                    <label class="text-[9px] font-black text-slate-500 uppercase tracking-widest px-1 block mb-2">Member Name</label>
+                    <select id="collMemberIdSelect" class="w-full input-dark text-sm"></select>
+                </div>
+                <div id="memberFixedName" class="hidden">
+                    <p id="collMemberName" class="text-sm font-black text-slate-200 bg-white/5 p-3 rounded-xl border border-white/5"></p>
+                    <input type="hidden" id="collMemberId">
+                </div>
+                <input id="collAmount" type="number" placeholder="Amount (₹)" class="w-full input-dark">
+                <input id="collNote" type="text" placeholder="Note (e.g. Month Fee)" class="w-full input-dark">
+                <button onclick="processCollection()" class="w-full emerald-btn py-4 rounded-2xl font-black uppercase text-xs">Receive Payment</button>
+                <button onclick="closeModal()" class="w-full py-2 text-slate-500 text-[10px] font-black uppercase mt-2">Cancel</button>
+            </div>
+        </div>
+
+        <!-- Expense -->
+        <div id="expenseModal" class="glass w-full max-w-md p-8 rounded-[2.5rem] hidden">
+            <h3 class="text-xl font-black mb-6">Society Expense</h3>
+            <div class="space-y-4">
+                <input id="eDesc" type="text" placeholder="Purpose / Item Purchased" class="w-full input-dark">
+                <input id="eAmt" type="number" placeholder="Amount Spent (₹)" class="w-full input-dark">
+                <button onclick="saveExpense()" class="w-full emerald-btn py-4 rounded-2xl font-black uppercase text-xs">Record Debit</button>
+                <button onclick="closeModal()" class="w-full py-2 text-slate-500 text-[10px] font-black uppercase mt-2">Cancel</button>
+            </div>
+        </div>
+
+        <!-- Bartan Stock -->
+        <div id="bartanModal" class="glass w-full max-w-md p-8 rounded-[2.5rem] hidden">
+            <h3 id="bTitle" class="text-xl font-black mb-6">Inventory Entry</h3>
+            <input type="hidden" id="editBartanId">
+            <div class="space-y-4">
+                <input id="bName" type="text" placeholder="Item Name (Deg, Plate, Pot)" class="w-full input-dark">
+                <input id="bQty" type="number" placeholder="Total Stock Quantity" class="w-full input-dark">
+                <button onclick="saveBartan()" class="w-full emerald-btn py-4 rounded-2xl font-black uppercase text-xs">Confirm Stock</button>
+                <button onclick="closeModal()" class="w-full py-2 text-slate-500 text-[10px] font-black uppercase mt-2">Cancel</button>
+            </div>
+        </div>
+
+        <!-- Handover -->
+        <div id="handoverModal" class="glass w-full max-w-md p-8 rounded-[2.5rem] hidden">
+            <h3 class="text-xl font-black mb-6">Handover Bartan</h3>
+            <div class="space-y-4">
+                <input id="hName" type="text" placeholder="Receiver Name" class="w-full input-dark">
+                <input id="hMobile" type="tel" placeholder="Mobile" class="w-full input-dark">
+                <div id="hItemSelector" class="max-h-48 overflow-y-auto space-y-3 p-4 bg-slate-950/40 rounded-2xl border border-white/5 no-scrollbar"></div>
+                <button onclick="saveHandover()" class="w-full emerald-btn py-4 rounded-2xl font-black uppercase text-xs mt-2">Issue Batch</button>
+                <button onclick="closeModal()" class="w-full py-2 text-slate-500 text-[10px] font-black uppercase mt-2">Cancel</button>
+            </div>
+        </div>
+
+        <!-- Return -->
+        <div id="returnModal" class="glass w-full max-w-md p-8 rounded-[2.5rem] hidden">
+            <h3 class="text-xl font-black mb-1">Check-in Verification</h3>
+            <p class="text-[10px] text-slate-500 font-black uppercase mb-6 tracking-widest">Verify counts</p>
+            <div id="returnCheckList" class="space-y-3 mb-8"></div>
+            <button onclick="finalizeReturn()" class="w-full emerald-btn py-4 rounded-2xl font-black uppercase text-xs">Verify &amp; Finish</button>
+            <button onclick="closeModal()" class="w-full py-2 text-slate-500 text-[10px] font-black uppercase mt-2">Cancel</button>
+        </div>
+
+    </div>
+
+    <!-- Firebase (Compatibility Version) -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+    <script>
+        // Updated Full Firebase Config
+        const firebaseConfig = {
+            apiKey: "AIzaSyDJ5jzU5HY3rPSJvXdpg1dcASrnpgmBd4Y",
+            authDomain: "dental-clinic-4c926.firebaseapp.com",
+            databaseURL: "https://dental-clinic-4c926-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "dental-clinic-4c926",
+            storageBucket: "dental-clinic-4c926.firebasestorage.app",
+            messagingSenderId: "923356799890",
+            appId: "1:923356799890:web:c22176b7386db0735ed74b",
+            measurementId: "G-M03Q3FZ16Z"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        let data = { members: [], finance: [], inventory: [], issuance: [] };
+        const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        let currentMonthYear = `${MONTHS[new Date().getMonth()]} ${new Date().getFullYear()}`;
+        let activeTab = 'dashboard';
+        let searchQuery = "";
+
+        // UI Core
+        function switchTab(id) {
+            activeTab = id;
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
+            const target = document.getElementById(`tab-${id}`);
+            if (target) target.classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-btn, .mob-btn').forEach(b => b.classList.add('opacity-40', 'opacity-60'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('bg-white/5', 'text-emerald-500'));
+            document.querySelectorAll('.mob-btn').forEach(b => b.classList.remove('text-emerald-500'));
+
+            const s = document.getElementById(`nav-${id}`); if(s) { s.classList.remove('opacity-60', 'opacity-40'); s.classList.add('bg-white/5', 'text-emerald-500'); }
+            const m = document.getElementById(`mob-${id}`); if(m) { m.classList.remove('opacity-40'); m.classList.add('text-emerald-500'); }
+            
+            applyFilters();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openModal(id, extra = null) {
+            document.getElementById('modalOverlay').classList.remove('hidden');
+            document.getElementById('modalOverlay').classList.add('flex');
+            document.querySelectorAll('div[id$="Modal"]').forEach(m => m.classList.add('hidden'));
+            const mod = document.getElementById(id);
+            if(mod) mod.classList.remove('hidden');
+
+            if(id === 'memberModal') {
+                if(extra) {
+                    const m = data.members.find(x => x.id == extra);
+                    document.getElementById('editMemberId').value = m.id;
+                    document.getElementById('mName').value = m.name;
+                    document.getElementById('mMobile').value = m.mobile;
+                    document.getElementById('mTitle').innerText = "Edit Member";
+                } else {
+                    document.getElementById('editMemberId').value = "";
+                    document.getElementById('mName').value = "";
+                    document.getElementById('mMobile').value = "";
+                    document.getElementById('mTitle').innerText = "Add Member";
+                }
+            }
+
+            if(id === 'collectionModal') {
+                const sCon = document.getElementById('memberSelectContainer');
+                const fCon = document.getElementById('memberFixedName');
+                const sel = document.getElementById('collMemberIdSelect');
+                if(extra) {
+                    const m = data.members.find(x => x.id == extra);
+                    sCon.classList.add('hidden'); fCon.classList.remove('hidden');
+                    document.getElementById('collMemberId').value = m.id;
+                    document.getElementById('collMemberName').innerText = m.name;
+                } else {
+                    sCon.classList.remove('hidden'); fCon.classList.add('hidden');
+                    sel.innerHTML = '<option value="">-- Choose Member --</option>' + 
+                        data.members.map(m => `<option value="${m.id}">${m.name}</option>`).join('');
+                }
+                document.getElementById('collAmount').value = "";
+                document.getElementById('collNote').value = `Society Fee ${currentMonthYear}`;
+            }
+
+            if(id === 'bartanModal') {
+                if(extra) {
+                    const b = data.inventory.find(x => x.id == extra);
+                    document.getElementById('editBartanId').value = b.id;
+                    document.getElementById('bName').value = b.name;
+                    document.getElementById('bQty').value = b.totalQty;
+                    document.getElementById('bTitle').innerText = "Update Utensil";
+                } else {
+                    document.getElementById('editBartanId').value = "";
+                    document.getElementById('bName').value = "";
+                    document.getElementById('bQty').value = "";
+                    document.getElementById('bTitle').innerText = "New Stock Item";
+                }
+            }
+
+            if(id === 'handoverModal') {
+                document.getElementById('hItemSelector').innerHTML = data.inventory.map(i => {
+                    const out = getItemsOutCount(i.name);
+                    const avail = i.totalQty - out;
+                    return `
+                        <div class="flex items-center gap-3 bg-white/5 p-3 rounded-xl border border-white/5">
+                            <input type="checkbox" class="h-chk w-5 h-5 accent-emerald-500" data-name="${i.name}" ${avail <= 0 ? 'disabled' : ''}>
+                            <div class="flex-grow">
+                                <p class="text-[11px] font-black uppercase ${avail <= 0 ? 'text-slate-600' : ''}">${i.name}</p>
+                                <p class="text-[8px] text-slate-500 font-bold uppercase">Stock: ${avail}</p>
+                            </div>
+                            <input type="number" class="h-qty w-16 input-dark py-1 text-center text-xs" placeholder="Qty">
+                        </div>
+                    `;
+                }).join('') || '<p class="text-xs text-center p-4">Add stock first.</p>';
+            }
+
+            if(id === 'returnModal' && extra) {
+                const entry = data.issuance.find(x => x.id == extra);
+                const list = document.getElementById('returnCheckList');
+                list.setAttribute('data-id', extra);
+                list.innerHTML = entry.items.map(it => `
+                    <div class="flex items-center justify-between bg-white/5 p-4 rounded-2xl">
+                        <div><p class="text-xs font-black uppercase">${it.name}</p><p class="text-[9px] text-slate-500">Out: ${it.qty}</p></div>
+                        <input type="number" value="${it.qty}" class="ret-qty w-20 input-dark py-1.5 text-center text-sm font-black" data-name="${it.name}" data-issued="${it.qty}">
+                    </div>
+                `).join('');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.add('hidden');
+            document.getElementById('modalOverlay').classList.remove('flex');
+        }
+
+        function getItemsOutCount(name) {
+            return data.issuance.filter(i => i.status === 'Issued')
+                .reduce((acc, entry) => {
+                    const it = entry.items.find(x => x.name === name);
+                    return acc + (it ? it.qty : 0);
+                }, 0);
+        }
+
+        function showNotifications() {
+            const list = document.getElementById('alertsList');
+            const unpaid = data.members.filter(m => !data.finance.some(f => f.memberId == m.id && f.period == currentMonthYear));
+            const out = data.issuance.filter(i => i.status === 'Issued');
+            
+            let html = '';
+            unpaid.forEach(m => {
+                html += `
+                    <div class="p-4 bg-emerald-500/5 border border-emerald-500/10 rounded-2xl">
+                        <p class="text-[10px] font-black uppercase text-emerald-500 mb-1">Fee Pending</p>
+                        <p class="text-xs font-bold text-slate-200">${m.name}</p>
+                        <p class="text-[9px] text-slate-500">${m.mobile}</p>
+                    </div>
+                `;
+            });
+            out.forEach(i => {
+                html += `
+                    <div class="p-4 bg-amber-500/5 border border-amber-500/10 rounded-2xl">
+                        <p class="text-[10px] font-black uppercase text-amber-500 mb-1">Bartan Out</p>
+                        <p class="text-xs font-bold text-slate-200">${i.person}</p>
+                        <p class="text-[9px] text-slate-500">${i.items.length} items since ${i.date}</p>
+                    </div>
+                `;
+            });
+            
+            list.innerHTML = html || '<p class="text-center text-xs opacity-40 py-8">Everything is up to date.</p>';
+            openModal('alertsModal');
+        }
+
+        // Logic Actions
+        function saveMember() {
+            const id = document.getElementById('editMemberId').value;
+            const n = document.getElementById('mName').value;
+            const m = document.getElementById('mMobile').value;
+            if(!n || !m) return;
+            if(id) {
+                const ex = data.members.find(x => x.id == id);
+                ex.name = n; ex.mobile = m;
+            } else {
+                data.members.push({ id: Date.now(), name: n, mobile: m });
+            }
+            refreshData(); closeModal();
+        }
+
+        function processCollection() {
+            let mId = document.getElementById('collMemberId').value;
+            const selectBox = document.getElementById('collMemberIdSelect');
+            if(!mId) mId = selectBox.value;
+
+            const amt = parseFloat(document.getElementById('collAmount').value);
+            const note = document.getElementById('collNote').value;
+            const member = data.members.find(x => x.id == mId);
+            if(isNaN(amt) || !member) return alert("Select member and amount");
+            
+            data.finance.push({
+                id: Date.now(), date: new Date().toLocaleDateString(), type: 'income',
+                entity: member.name, memberId: member.id, amount: amt, note, period: currentMonthYear
+            });
+            refreshData(); closeModal();
+        }
+
+        function saveExpense() {
+            const note = document.getElementById('eDesc').value;
+            const amt = parseFloat(document.getElementById('eAmt').value);
+            if(!note || isNaN(amt)) return;
+            data.finance.push({
+                id: Date.now(), date: new Date().toLocaleDateString(), type: 'expense',
+                entity: 'Society Expense', amount: amt, note, period: currentMonthYear
+            });
+            refreshData(); closeModal();
+        }
+
+        function saveBartan() {
+            const id = document.getElementById('editBartanId').value;
+            const n = document.getElementById('bName').value;
+            const q = parseInt(document.getElementById('bQty').value);
+            if(!n || isNaN(q)) return;
+            if(id) {
+                const b = data.inventory.find(x => x.id == id);
+                b.name = n; b.totalQty = q;
+            } else {
+                data.inventory.push({ id: Date.now(), name: n, totalQty: q });
+            }
+            refreshData(); closeModal();
+        }
+
+        function saveHandover() {
+            const name = document.getElementById('hName').value;
+            const mobile = document.getElementById('hMobile').value;
+            const items = [];
+            document.querySelectorAll('.h-chk:checked').forEach(chk => {
+                const qty = parseInt(chk.parentElement.querySelector('.h-qty').value) || 1;
+                items.push({ name: chk.dataset.name, qty });
+            });
+            if(!name || items.length === 0) return alert("Add details");
+            data.issuance.push({
+                id: Date.now(), date: new Date().toLocaleDateString(), person: name, mobile, items, status: 'Issued'
+            });
+            refreshData(); closeModal();
+        }
+
+        function finalizeReturn() {
+            const hId = document.getElementById('returnCheckList').getAttribute('data-id');
+            const entry = data.issuance.find(x => x.id == hId);
+            const mismatch = [];
+            document.querySelectorAll('.ret-qty').forEach(inp => {
+                const r = parseInt(inp.value) || 0;
+                const i = parseInt(inp.dataset.issued);
+                if(r < i) mismatch.push(`${inp.dataset.name} (${i-r} missing)`);
+            });
+            entry.status = 'Returned';
+            if(mismatch.length > 0) {
+                const txt = `Notice: ${entry.person}, your return check: ${mismatch.join(', ')}.`;
+                window.open(`https://wa.me/91${entry.mobile}?text=${encodeURIComponent(txt)}`);
+            }
+            refreshData(); closeModal();
+        }
+
+        // Render Functions
+        function applyFilters() {
+            searchQuery = document.getElementById('globalSearch').value.toLowerCase();
+            renderDashboard(); 
+            renderMembers(); 
+            renderFinance(); 
+            renderBartan(); 
+            renderIssuance();
+            updateBell();
+        }
+
+        function updateBell() {
+            const pendingFee = data.members.filter(m => !data.finance.some(f => f.memberId == m.id && f.period == currentMonthYear)).length;
+            const pendingStock = data.issuance.filter(i => i.status === 'Issued').length;
+            const dot = document.getElementById('bellDot');
+            if(pendingFee > 0 || pendingStock > 0) dot.classList.remove('hidden');
+            else dot.classList.add('hidden');
+        }
+
+        function renderDashboard() {
+            const inc = data.finance.filter(f => f.type === 'income').reduce((s,c)=>s+c.amount,0);
+            const exp = data.finance.filter(f => f.type === 'expense').reduce((s,c)=>s+c.amount,0);
+            const bal = inc - exp;
+            const monInc = data.finance.filter(f => f.period === currentMonthYear && f.type === 'income').reduce((s,c)=>s+c.amount,0);
+
+            document.getElementById('topBalance').innerText = `₹ ${bal}`;
+            document.getElementById('dashBalance').innerText = `₹ ${bal}`;
+            document.getElementById('dashMonthCollections').innerText = `₹ ${monInc}`;
+            document.getElementById('dashMemberCount').innerText = data.members.length;
+            document.getElementById('dashItemsOut').innerText = data.issuance.filter(i => i.status === 'Issued').length;
+
+            const due = data.members.filter(m => !data.finance.some(f => f.memberId == m.id && f.period == currentMonthYear)).slice(0, 4);
+            document.getElementById('dashPaymentList').innerHTML = due.map(m => `
+                <div class="flex items-center justify-between p-4 bg-white/5 rounded-2xl border border-white/5">
+                    <div><p class="text-xs font-bold">${m.name}</p><p class="text-[9px] text-slate-500 uppercase tracking-widest">Fee Pending</p></div>
+                    <button onclick="openModal('collectionModal', ${m.id})" class="text-[9px] font-black uppercase px-3 py-1.5 rounded-xl border border-emerald-500/20 text-emerald-500">Collect</button>
+                </div>
+            `).join('') || '<p class="text-xs p-4 text-center opacity-40">All up to date!</p>';
+
+            const pending = data.issuance.filter(i => i.status === 'Issued').slice(0, 3);
+            document.getElementById('dashInventoryList').innerHTML = pending.map(p => `
+                <div class="flex items-center justify-between p-4 bg-white/5 rounded-2xl border border-white/5">
+                    <div><p class="text-xs font-bold uppercase">${p.person}</p><p class="text-[9px] text-slate-500">${p.items.length} Items Out</p></div>
+                    <button onclick="window.open('https://wa.me/91${p.mobile}?text=Bartan return pending hain.')" class="bg-amber-500/10 p-2 rounded-xl text-amber-500"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326z"/></svg></button>
+                </div>
+            `).join('') || '<p class="text-xs p-4 text-center opacity-40">All items returned.</p>';
+        }
+
+        function renderMembers() {
+            const filt = document.getElementById('memberStatusFilter').value;
+            const paidIds = data.finance.filter(f => f.period === currentMonthYear && f.type === 'income').map(f => f.memberId);
+            let members = data.members.filter(m => m.name.toLowerCase().includes(searchQuery) || m.mobile.includes(searchQuery));
+            if(filt === 'paid') members = members.filter(m => paidIds.includes(m.id));
+            if(filt === 'unpaid') members = members.filter(m => !paidIds.includes(m.id));
+
+            document.getElementById('memberGrid').innerHTML = members.map(m => {
+                const pd = paidIds.includes(m.id);
+                return `
+                    <div class="glass p-6 rounded-[2rem] flex items-center justify-between group hover:border-emerald-500/30 transition-all border border-white/5">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-slate-800 rounded-xl flex items-center justify-center font-black text-xs">${m.name[0]}</div>
+                            <div><h6 class="font-bold text-slate-100">${m.name}</h6><p class="text-[9px] text-slate-500 uppercase">${m.mobile}</p></div>
+                        </div>
+                        <div class="flex flex-col items-end gap-2">
+                            ${pd ? `<span class="badge badge-emerald">Paid</span>` : `<button onclick="openModal('collectionModal', ${m.id})" class="text-[9px] font-black uppercase px-2 py-1.5 rounded-xl border border-emerald-500/20 text-emerald-500">Collect</button>`}
+                            <div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-all">
+                                <button onclick="openModal('memberModal', ${m.id})" class="text-slate-500 hover:text-white"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" stroke-width="2.5"/></svg></button>
+                                <button onclick="deleteMember(${m.id})" class="text-rose-500"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-width="2.5"/></svg></button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('') || '<p class="col-span-full text-center text-xs opacity-40 py-8">No members found.</p>';
+        }
+
+        function renderFinance() {
+            const list = data.finance.filter(f => f.entity.toLowerCase().includes(searchQuery) || f.note.toLowerCase().includes(searchQuery));
+            let bal = 0;
+            document.getElementById('financeTableBody').innerHTML = list.map(f => {
+                bal += (f.type === 'income' ? f.amount : -f.amount);
+                return `
+                    <tr class="row-glass">
+                        <td class="text-[10px] text-slate-500 uppercase">${f.date}</td>
+                        <td><p class="font-bold text-slate-100">${f.entity}</p><p class="text-[9px] text-slate-500 uppercase">${f.note}</p></td>
+                        <td class="text-right text-emerald-500 font-bold">${f.type === 'income' ? '₹ '+f.amount : '-'}</td>
+                        <td class="text-right text-rose-500 font-bold">${f.type === 'expense' ? '₹ '+f.amount : '-'}</td>
+                        <td class="text-right font-black">₹ ${bal}</td>
+                        <td class="text-center"><button onclick="deleteFinance(${f.id})" class="text-rose-500 opacity-20 hover:opacity-100"><svg class="w-4 h-4 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-width="3"/></svg></button></td>
+                    </tr>
+                `;
+            }).join('');
+            document.getElementById('grandFinanceTotal').innerText = `₹ ${bal}`;
+        }
+
+        function renderBartan() {
+            const list = data.inventory.filter(b => b.name.toLowerCase().includes(searchQuery));
+            document.getElementById('bartanGrid').innerHTML = list.map(b => `
+                <div class="glass p-5 rounded-3xl text-center border border-white/5 hover:border-emerald-500/40 transition-all">
+                    <p class="text-[9px] text-slate-500 uppercase tracking-widest mb-1">Stock</p>
+                    <h6 class="text-xs font-black uppercase text-slate-200">${b.name}</h6>
+                    <p class="text-2xl font-black text-amber-500 my-2">${b.totalQty}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('bartanTableBody').innerHTML = list.map(b => {
+                const out = getItemsOutCount(b.name);
+                return `
+                    <tr class="row-glass">
+                        <td class="font-black uppercase text-xs">${b.name}</td>
+                        <td class="text-center font-bold">${b.totalQty}</td>
+                        <td class="text-center text-amber-500 font-bold">${out}</td>
+                        <td class="text-center text-emerald-500 font-bold">${b.totalQty - out}</td>
+                        <td class="text-right"><button onclick="openModal('bartanModal', ${b.id})" class="text-xs text-emerald-500 font-bold uppercase">Edit</button></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderIssuance() {
+            const list = data.issuance.filter(i => i.person.toLowerCase().includes(searchQuery) || i.mobile.includes(searchQuery));
+            document.getElementById('issuanceTableBody').innerHTML = list.slice().reverse().map(i => `
+                <tr class="row-glass">
+                    <td class="text-[10px] text-slate-500 font-bold uppercase">${i.date}</td>
+                    <td><p class="font-bold text-slate-100">${i.person}</p><p class="text-[9px] text-slate-500 uppercase">${i.mobile}</p></td>
+                    <td class="text-xs text-slate-300">${i.items.map(it => `${it.name}(${it.qty})`).join(', ')}</td>
+                    <td class="text-center"><span class="badge ${i.status === 'Returned' ? 'badge-emerald' : 'badge-amber'}">${i.status}</span></td>
+                    <td class="text-center">
+                        ${i.status === 'Issued' ? `<button onclick="openModal('returnModal', ${i.id})" class="text-xs text-emerald-500 font-bold uppercase">Check-in</button>` : `<button onclick="deleteIssuance(${i.id})" class="text-rose-500 opacity-20 hover:opacity-100"><svg class="w-4 h-4 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-width="3"/></svg></button>`}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function refreshData() { applyFilters(); }
+        
+        async function syncCloud() { 
+            const status = document.getElementById('syncStatus');
+            const btn = document.getElementById('headerSyncBtn');
+            try { 
+                status.innerHTML = `<div class="w-1.5 h-1.5 rounded-full bg-amber-500 syncing"></div> Syncing...`;
+                btn.classList.add('syncing', 'text-amber-500');
+                
+                await db.ref("society_erp_v7").set(data); 
+                
+                status.innerHTML = `<div class="w-1.5 h-1.5 rounded-full bg-emerald-500"></div> Synced Now`;
+                btn.classList.remove('syncing', 'text-amber-500');
+                btn.classList.add('text-emerald-500');
+                setTimeout(() => {
+                    btn.classList.remove('text-emerald-500');
+                    status.innerHTML = `<div class="w-1.5 h-1.5 rounded-full bg-emerald-500"></div> Cloud Ready`;
+                }, 3000);
+            } catch(e) { 
+                status.innerHTML = `<div class="w-1.5 h-1.5 rounded-full bg-rose-500"></div> Sync Failed`;
+                btn.classList.remove('syncing');
+                alert("Error: " + e.message); 
+            } 
+        }
+
+        async function loadData() {
+            const snap = await db.ref("society_erp_v7").once("value");
+            if(snap.exists()) {
+                const cloud = snap.val();
+                data.members = cloud.members || []; 
+                data.finance = cloud.finance || [];
+                data.inventory = cloud.inventory || []; 
+                data.issuance = cloud.issuance || [];
+            }
+            refreshData();
+        }
+
+        loadData(); 
+        switchTab('dashboard');
+    </script>
+
+<script src="./script.js"></script></body></html>
